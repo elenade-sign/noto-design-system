@@ -1,0 +1,11 @@
+/* Base styles applied wherever the design system is used. */
+@import '@fontsource-variable/inter';
+@import '../tokens/tokens.css';
+
+body {
+  margin: 0;
+  font-family: var(--font-family-primary);
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+}

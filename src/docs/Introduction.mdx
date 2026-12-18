@@ -1,0 +1,18 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# Noto Network Design System
+
+The coded version of the Noto Network design system. Every token and component here mirrors
+the Figma library and uses the same names.
+
+- **Foundations** — color, typography, spacing and radius tokens.
+- **Components** — React components with every variant from Figma.
+
+## How tokens flow from Figma to code
+
+1. Variables live in Figma (`Noto Network Primitives` and the semantic collection).
+2. They are exported to `tokens/figma/*.json`.
+3. `npm run tokens` turns them into `src/tokens/tokens.css`.
+4. Components use only the semantic CSS variables, such as `var(--color-bg-surface)`.

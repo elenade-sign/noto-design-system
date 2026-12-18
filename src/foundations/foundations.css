@@ -1,0 +1,42 @@
+/* Styles for the Foundations documentation pages only (not part of the design system). */
+.nn-doc {
+  font-family: var(--font-family-primary);
+  color: var(--color-text-primary);
+  background: var(--color-bg-page);
+  border-radius: var(--radius-16);
+  padding: var(--spacing-24);
+  margin: var(--spacing-16) 0 var(--spacing-32);
+}
+.nn-doc code {
+  font-size: 12px;
+  color: var(--color-text-primary);
+  background: none;
+  border: none;
+}
+.nn-muted { color: var(--color-text-secondary); font-size: 12px; }
+
+/* Color scales */
+.nn-scale + .nn-scale { margin-top: var(--spacing-24); }
+.nn-scale-name { text-transform: capitalize; font-weight: 600; margin-bottom: var(--spacing-8); }
+.nn-scale-steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: var(--spacing-8); }
+.nn-step { display: flex; flex-direction: column; gap: var(--spacing-4); font-size: 11px; color: var(--color-text-secondary); }
+.nn-step-swatch { height: 48px; border-radius: var(--radius-8); border: 1px solid var(--color-border-subtle); }
+
+/* Token rows */
+.nn-table { display: flex; flex-direction: column; gap: var(--spacing-12); }
+.nn-row { display: grid; grid-template-columns: 160px 1fr auto; align-items: center; gap: var(--spacing-16); }
+.nn-row-swatch { height: 32px; border-radius: var(--radius-8); border: 1px solid var(--color-border-subtle); }
+.nn-bar { height: 16px; background: var(--color-action-primary); border-radius: var(--radius-4); }
+.nn-radius { width: 120px; height: 80px; background: var(--color-bg-surface); border: 1px solid var(--color-border-default); }
+
+/* Type scale */
+.nn-type-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 140px 260px;
+  align-items: center;
+  gap: var(--spacing-16);
+  padding-bottom: var(--spacing-12);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+.nn-type-specs { display: flex; flex-direction: column; gap: 2px; font-size: 11px; color: var(--color-text-secondary); }
+.nn-type-specs b { color: var(--color-text-primary); font-weight: 500; }

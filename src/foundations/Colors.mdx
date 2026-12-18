@@ -1,0 +1,39 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { ColorScales, SemanticColors } from './FoundationBlocks';
+
+<Meta title="Foundations/Colors" />
+
+# Colors
+
+Noto Network is a dark-only interface. Colors are organized in two layers:
+
+1. **Primitives** — the raw palette (`--color-plum-800`). Never use these directly in components.
+2. **Semantic tokens** — what a color is *for* (`--color-bg-surface`). Components use only these.
+
+To change a color, change the semantic token's reference, not the component.
+
+## Primitives
+
+<ColorScales />
+
+## Semantic — Background
+
+<SemanticColors group="bg" />
+
+## Semantic — Action
+
+Vivid green is reserved for primary actions.
+
+<SemanticColors group="action" />
+
+## Semantic — Text
+
+<SemanticColors group="text" />
+
+## Semantic — Border
+
+<SemanticColors group="border" />
+
+## Semantic — Icon
+
+<SemanticColors group="icon" />
