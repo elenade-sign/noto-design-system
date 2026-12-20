@@ -1,0 +1,104 @@
+/* Noto Network — Input. Uses semantic tokens only (see src/tokens/tokens.css). */
+.nn-input {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  width: 100%;
+  font-family: var(--font-family-primary);
+}
+
+/* Label — Body Medium */
+.nn-input__label {
+  font-size: var(--text-body-medium-size);
+  font-weight: var(--text-body-medium-weight);
+  line-height: var(--text-body-medium-line-height);
+  color: var(--color-text-primary);
+}
+
+/* Field box. Focus shows a 2px border; the extra 1px is drawn inside with a
+   box-shadow so the field does not change height when focused. */
+.nn-input__field {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  box-sizing: border-box;
+  padding: var(--spacing-12) var(--spacing-16);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-8);
+  background: var(--color-bg-surface);
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+.nn-input__field:hover { background: var(--color-bg-surface-hover); }
+.nn-input__field:focus-within {
+  background: var(--color-bg-surface);
+  border-color: var(--color-border-focus);
+  box-shadow: inset 0 0 0 1px var(--color-border-focus);
+}
+
+/* Text inside the field — Body */
+.nn-input__control {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: var(--text-body-size);
+  font-weight: var(--text-body-weight);
+  line-height: var(--text-body-line-height);
+  color: var(--color-text-primary);
+}
+.nn-input__control::placeholder { color: var(--color-text-secondary); opacity: 1; }
+
+/* Password show/hide */
+.nn-input__toggle {
+  display: inline-flex;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-icon-secondary);
+  cursor: pointer;
+}
+.nn-input__toggle:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; border-radius: var(--radius-4); }
+
+/* Helper text — 14px */
+.nn-input__helper {
+  margin: 0;
+  font-size: var(--font-size-14);
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+}
+
+/* Error */
+.nn-input--error .nn-input__field,
+.nn-input--error .nn-input__field:hover {
+  border-color: var(--color-border-error);
+  background: var(--color-bg-error-subtle);
+  box-shadow: none;
+}
+.nn-input--error .nn-input__helper { color: var(--color-text-error); }
+
+/* Disabled */
+.nn-input--disabled .nn-input__label,
+.nn-input--disabled .nn-input__helper,
+.nn-input--disabled .nn-input__control,
+.nn-input--disabled .nn-input__control::placeholder,
+.nn-input--disabled .nn-input__toggle { color: var(--color-text-disabled); }
+.nn-input--disabled .nn-input__field,
+.nn-input--disabled .nn-input__field:hover {
+  border-color: var(--color-border-disabled);
+  background: var(--color-bg-surface-disabled);
+}
+.nn-input--disabled .nn-input__control,
+.nn-input--disabled .nn-input__toggle { cursor: not-allowed; }
+
+/* Docs only: force a state so the "All variants" grid can show it statically. */
+.nn-input--force-hover .nn-input__field { background: var(--color-bg-surface-hover); }
+.nn-input--force-focus .nn-input__field {
+  border-color: var(--color-border-focus);
+  box-shadow: inset 0 0 0 1px var(--color-border-focus);
+}
