@@ -1,0 +1,85 @@
+/* Noto Network — Chip. Uses semantic tokens only (see src/tokens/tokens.css). */
+.nn-chip {
+  /* Every type has a 1px border (transparent for Neutral), so a chip keeps the
+     same 32px height when it switches between Neutral and Active. Padding is
+     reduced by 1px to compensate. */
+  --nn-chip-bg: var(--color-bg-chip);
+  --nn-chip-bg-hover: var(--color-bg-chip-hover);
+  --nn-chip-border: transparent;
+  --nn-chip-action-bg: var(--color-icon-bg-neutral);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  box-sizing: border-box;
+  margin: 0;
+  padding: calc(var(--spacing-4) - 1px) calc(var(--spacing-4) - 1px) calc(var(--spacing-4) - 1px)
+    calc(var(--spacing-12) - 1px);
+  border: 1px solid var(--nn-chip-border);
+  border-radius: var(--radius-full);
+  background: var(--nn-chip-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-primary);
+  font-size: var(--text-small-size);
+  font-weight: var(--text-small-weight);
+  line-height: var(--text-small-line-height);
+  letter-spacing: var(--text-small-letter-spacing);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+.nn-chip:hover:not(:disabled),
+.nn-chip[data-state='hover'] { background: var(--nn-chip-bg-hover); }
+.nn-chip:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+.nn-chip__logo {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 28px;
+  height: 16px;
+}
+.nn-chip__logo > svg, .nn-chip__logo > img { width: 100%; height: 100%; }
+
+.nn-chip__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  background: var(--nn-chip-action-bg);
+  color: var(--color-icon-on-accent);
+}
+
+/* Types */
+.nn-chip--active {
+  --nn-chip-bg: var(--color-bg-success-subtle);
+  --nn-chip-bg-hover: var(--color-bg-success-subtle-hover);
+  --nn-chip-border: var(--color-border-success);
+  --nn-chip-action-bg: var(--color-icon-bg-success);
+}
+.nn-chip--warning {
+  --nn-chip-bg: var(--color-bg-warning-subtle);
+  --nn-chip-bg-hover: var(--color-bg-warning-subtle-hover);
+  --nn-chip-border: var(--color-border-warning);
+  --nn-chip-action-bg: var(--color-icon-bg-warning);
+}
+.nn-chip--error {
+  --nn-chip-bg: var(--color-bg-error-subtle);
+  --nn-chip-bg-hover: var(--color-bg-error-subtle-hover);
+  --nn-chip-border: var(--color-border-error);
+  --nn-chip-action-bg: var(--color-icon-bg-error);
+}
+
+/* Disabled (Figma defines it for Neutral; any type falls back to the same look) */
+.nn-chip:disabled {
+  --nn-chip-bg: var(--color-bg-surface);
+  --nn-chip-border: transparent;
+  --nn-chip-action-bg: var(--color-icon-bg-disabled);
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}

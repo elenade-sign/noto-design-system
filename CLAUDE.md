@@ -81,25 +81,29 @@ documented in Storybook and published to GitHub Pages.
   code follows the frames. A keyboard focus ring (`--color-border-focus`) was added (not in Figma).
 - **Input**: the focus border is 2px in Figma, which makes the field grow 2px; in code the second pixel is an
   inset box-shadow so the layout doesn't shift. Password values are masked; the eye toggles visibility.
+- **Chip**: always a `<button>`; Neutral/Active is a toggle (`aria-pressed`), the parent switches `type` on click
+  (Figma prototype: Neutral ↔ Active). Figma's Neutral has no border (32px) while the others have a 1px border
+  (34px); in code every type has a 1px border and padding reduced by 1px, so all chips are 32px and don't jump
+  when toggled. Disabled exists only for Neutral in Figma; in code any disabled chip uses that look.
+  Action glyphs are Phosphor bold at 14px (not one of the documented 18/24/40 sizes).
 
 ## Components
 
-Done: **Button**, **Input**.
+Done: **Button**, **Input**, **Chip**.
 
 To do, in this order (Figma node IDs of each component set):
 
-1. Chip — `3088:688` (frame "Chips" `3082:509`)
-2. Link `3097:664`, Back Link `3097:675` (frame "Buttons")
-3. Controls (frame `3082:512`): Switch `3081:533`, Theme Toggle `3081:544`, Billing Toggle `3081:559`,
+1. Link `3097:664`, Back Link `3097:675` (frame "Buttons")
+2. Controls (frame `3082:512`): Switch `3081:533`, Theme Toggle `3081:544`, Billing Toggle `3081:559`,
    Radio `3098:658`, Checkbox `3098:671`
-4. Icons (frame `3094:850`) — map the Figma names to Phosphor icons; probably a thin wrapper, not 50 components
-5. Dropdowns & Menus (frame `3088:2368`): Dropdown Field `3080:539`, Dropdown Item `3080:546`, Dropdown `3088:2405`
-6. Tabs & Tables (frame `3099:618`): Tab `3099:634`, Table Cell `3099:661`, Table Row `3099:688`
-7. Containers (frame `3085:566`): Badge `3085:586`, Logo Tile `3102:700`, Stat Card `3102:729`,
+3. Icons (frame `3094:850`) — map the Figma names to Phosphor icons; probably a thin wrapper, not 50 components
+4. Dropdowns & Menus (frame `3088:2368`): Dropdown Field `3080:539`, Dropdown Item `3080:546`, Dropdown `3088:2405`
+5. Tabs & Tables (frame `3099:618`): Tab `3099:634`, Table Cell `3099:661`, Table Row `3099:688`
+6. Containers (frame `3085:566`): Badge `3085:586`, Logo Tile `3102:700`, Stat Card `3102:729`,
    Progress Bar `3105:837`, Project Card `3085:642`, Payment Option `3100:719`
-8. Navigation (frame `3084:493`): Nav Item `3084:515`, Project Menu `3084:536`, Account Button `3084:555`,
+7. Navigation (frame `3084:493`): Nav Item `3084:515`, Project Menu `3084:536`, Account Button `3084:555`,
    plus the avatar and sidebar/header sets
-9. Ranking & Preferences (frame `3092:810`): Rank Badge `3092:824`, Priority Item `3092:849`, Priority Chip `3092:901`
+8. Ranking & Preferences (frame `3092:810`): Rank Badge `3092:824`, Priority Item `3092:849`, Priority Chip `3092:901`
 
 Reference screens in Figma: "Dashboard — Desktop 1440" (`3102:732`) and "Playground — Interazioni" (`3106:2586`),
 useful later to assemble example pages from the components.
