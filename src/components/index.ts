@@ -4,3 +4,7 @@ export { Input } from './Input/Input';
 export type { InputProps } from './Input/Input';
 export { Chip } from './Chip/Chip';
 export type { ChipProps, ChipType } from './Chip/Chip';
+export { Link } from './Link/Link';
+export type { LinkProps, LinkVariant } from './Link/Link';
+export { BackLink } from './BackLink/BackLink';
+export type { BackLinkProps } from './BackLink/BackLink';

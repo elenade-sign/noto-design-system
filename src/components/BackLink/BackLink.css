@@ -1,0 +1,40 @@
+/* Noto Network — Back Link. Uses semantic tokens only (see src/tokens/tokens.css). */
+.nn-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-primary);
+  font-size: var(--text-body-medium-size);
+  font-weight: var(--text-body-medium-weight);
+  line-height: var(--text-body-medium-line-height);
+  letter-spacing: var(--text-body-medium-letter-spacing);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nn-back-link:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-4);
+}
+
+.nn-back-link__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid var(--color-border-default); /* 1.5px: no token, as in Figma */
+  border-radius: var(--radius-full);
+  color: var(--color-icon-secondary);
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.nn-back-link:hover .nn-back-link__icon,
+.nn-back-link[data-state='hover'] .nn-back-link__icon {
+  border-color: var(--color-border-strong);
+  background: var(--color-bg-surface);
+  color: var(--color-icon-primary);
+}

@@ -1,0 +1,35 @@
+/* Noto Network — Link. Uses semantic tokens only (see src/tokens/tokens.css). */
+.nn-link {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-family-primary);
+  font-size: var(--text-body-medium-size);
+  font-weight: var(--text-body-medium-weight);
+  line-height: var(--text-body-medium-line-height);
+  letter-spacing: var(--text-body-medium-letter-spacing);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  transition: color 120ms ease;
+}
+.nn-link:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-4);
+}
+
+/* Accent: green; underline on hover (Figma's hover frame looks identical to default) */
+.nn-link--accent { color: var(--color-text-accent); }
+.nn-link--accent:hover,
+.nn-link--accent[data-state='hover'] { text-decoration: underline; }
+
+/* Inline: white and always underlined (per Figma description), green on hover */
+.nn-link--inline {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+}
+.nn-link--inline:hover,
+.nn-link--inline[data-state='hover'] { color: var(--color-text-accent); }
