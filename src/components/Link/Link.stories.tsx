@@ -9,8 +9,8 @@ const meta = {
     docs: {
       description: {
         component:
-          'Text link. **Accent** = secondary action inside a card (e.g. "Change"). ' +
-          '**Inline** = link inside a sentence, always underlined. ' +
+          'Text link. **Accent** = secondary action inside a card (e.g. "Change"), darker green on hover. ' +
+          '**Inline** = link inside a sentence: white, green on hover. ' +
           'With `href` it renders a real link (`<a>`); without `href` it renders a button that looks like a link, ' +
           'for actions that do not navigate.',
       },

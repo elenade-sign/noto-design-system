@@ -4,7 +4,7 @@ import './Link.css';
 export type LinkVariant = 'accent' | 'inline';
 
 interface LinkBaseProps {
-  /** Accent = secondary action in a card (e.g. "Change"), Inline = link inside a sentence (always underlined). */
+  /** Accent = secondary action in a card (e.g. "Change"), Inline = link inside a sentence (white, green on hover). */
   variant?: LinkVariant;
   children: ReactNode;
 }

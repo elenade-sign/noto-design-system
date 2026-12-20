@@ -86,9 +86,10 @@ documented in Storybook and published to GitHub Pages.
   (34px); in code every type has a 1px border and padding reduced by 1px, so all chips are 32px and don't jump
   when toggled. Disabled exists only for Neutral in Figma; in code any disabled chip uses that look.
   Action glyphs are Phosphor bold at 14px (not one of the documented 18/24/40 sizes).
-- **Link**: renders `<a>` with `href`, otherwise a `<button>` styled as a link. Figma's Accent hover looks identical
-  to default and Inline shows no underline although its description says "always underlined": in code Accent
-  underlines on hover, Inline is always underlined and turns green on hover (to confirm with Elena).
+- **Link**: renders `<a>` with `href`, otherwise a `<button>` styled as a link. Accent hover = darker green
+  (`--color-green-500` primitive: no semantic token yet, Elena to add e.g. `text-accent-hover` in Figma; Figma's hover
+  frame was identical to default). Inline = white, green on hover, no underline (Elena's decision: the Figma
+  description "always underlined" is outdated and should be changed in Figma).
 - **Back Link**: `<a>`; circle 28px with a 1.5px border (no token). Arrow is Phosphor arrow-left 16px; its colour
   (icon-secondary → icon-primary on hover) was read from the screenshot, not from Figma variables.
 - **Figma MCP limit**: the Starter plan has a low tool-call limit. Batch reads, avoid extra screenshots.

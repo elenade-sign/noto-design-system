@@ -11,7 +11,6 @@
   line-height: var(--text-body-medium-line-height);
   letter-spacing: var(--text-body-medium-letter-spacing);
   text-decoration: none;
-  text-underline-offset: 0.2em;
   cursor: pointer;
   transition: color 120ms ease;
 }
@@ -21,15 +20,13 @@
   border-radius: var(--radius-4);
 }
 
-/* Accent: green; underline on hover (Figma's hover frame looks identical to default) */
+/* Accent: green, darker green on hover.
+   No semantic token yet for the hover colour: primitive used until one is added in Figma. */
 .nn-link--accent { color: var(--color-text-accent); }
 .nn-link--accent:hover,
-.nn-link--accent[data-state='hover'] { text-decoration: underline; }
+.nn-link--accent[data-state='hover'] { color: var(--color-green-500); }
 
-/* Inline: white and always underlined (per Figma description), green on hover */
-.nn-link--inline {
-  color: var(--color-text-primary);
-  text-decoration: underline;
-}
+/* Inline: white, green on hover (no underline, as in the Figma frames) */
+.nn-link--inline { color: var(--color-text-primary); }
 .nn-link--inline:hover,
 .nn-link--inline[data-state='hover'] { color: var(--color-text-accent); }
